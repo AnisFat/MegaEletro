@@ -1,54 +1,274 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-    <title>Mega Eletro Store</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f4f4;
-        }
-        header {
-            background: #35424a;
-            color: #ffffff;
-            padding: 10px 0;
-            text-align: center;
-        }
-        h1 {
-            margin: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        footer {
-            text-align: center;
-            padding: 10px 0;
-            background: #35424a;
-            color: #ffffff;
-            position: absolute;
-            width: 100%;
-            bottom: 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaEletro - Loja Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+    body{background:#f4f6f8;color:#333}
+    header{background:#0d6efd;color:#fff;padding:15px}
+
+    .top{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center
+    }
+
+    .logo{font-size:24px;font-weight:700}
+
+    nav a{color:#fff;text-decoration:none;margin-left:15px}
+
+    .container{max-width:1200px;margin:30px auto;padding:0 15px}
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px
+    }
+
+    .product{
+      background:#fff;
+      padding:15px;
+      border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,.1);
+      text-align:center
+    }
+
+    .product img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:8px
+    }
+
+    .price{color:#0d6efd;font-size:20px;font-weight:600}
+
+    .btn{
+      background:#0d6efd;
+      color:#fff;
+      border:none;
+      padding:8px 15px;
+      border-radius:5px;
+      cursor:pointer;
+      margin-top:8px
+    }
+
+    .btn:hover{background:#084298}
+
+    /* Carrinho */
+    #cart{
+      position:fixed;
+      right:0;
+      top:0;
+      width:320px;
+      height:100%;
+      background:#fff;
+      box-shadow:-2px 0 8px rgba(0,0,0,.2);
+      padding:15px;
+      display:none;
+      overflow:auto;
+      z-index:1000
+    }
+
+    #cart h3{text-align:center;margin-bottom:10px}
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      margin:8px 0;
+      border-bottom:1px solid #ddd;
+      padding-bottom:5px
+    }
+
+    /* Admin */
+    #admin{
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      margin-top:40px
+    }
+
+    #admin input{
+      width:100%;
+      padding:8px;
+      margin:5px 0
+    }
+
+    footer{
+      background:#1a1a1a;
+      color:#fff;
+      text-align:center;
+      padding:20px;
+      margin-top:40px
+    }
+
+    .pay{
+      background:#28a745;
+      width:100%;
+      margin-top:10px
+    }
+
+    .pay:hover{background:#1e7e34}
+
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to Mega Eletro Store</h1>
-    </header>
-    <div class="container">
-        <h2>Your go-to shop for electronics!</h2>
-        <p>Find the latest products at the best prices.</p>
-        <p>Stay tuned for our amazing offers!</p>
-    </div>
-    <footer>
-        <p>&copy; 2026 Mega Eletro Store</p>
-    </footer>
+
+<header>
+  <div class="top">
+    <div class="logo">⚡ MegaEletro</div>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#admin">Painel</a>
+      <a href="#" onclick="toggleCart()">🛒 Carrinho (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<section class="container" id="produtos">
+  <h2>Produtos - Entrega PR e SC</h2><br>
+  <div class="products" id="productList"></div>
+</section>
+
+<!-- Carrinho -->
+<div id="cart">
+  <h3>🛒 Seu Carrinho</h3>
+  <div id="cartItems"></div>
+  <h4>Total: R$ <span id="total">0</span></h4>
+
+  <button class="btn pay" onclick="payCard()">💳 Pagar com Cartão</button>
+  <button class="btn pay" onclick="payPix()">📲 Pagar com Pix</button>
+  <button class="btn" onclick="payWhats()">📞 Finalizar no WhatsApp</button>
+
+  <br><br>
+  <button class="btn" onclick="toggleCart()">Fechar</button>
+</div>
+
+<!-- Painel Admin -->
+<section class="container">
+  <div id="admin">
+    <h2>📋 Painel MegaEletro</h2><br>
+
+    <input type="text" id="name" placeholder="Nome do produto">
+    <input type="number" id="price" placeholder="Preço">
+    <input type="text" id="img" placeholder="URL da Imagem">
+
+    <button class="btn" onclick="addProduct()">Cadastrar Produto</button>
+  </div>
+</section>
+
+<footer>
+  MegaEletro © 2026 | Atendemos Paraná e Santa Catarina | WhatsApp: (41) 97313-891
+</footer>
+
+<script>
+
+// Produtos
+let products = JSON.parse(localStorage.getItem('products')) || [
+  {name:'Geladeira 400L',price:2449,img:'https://images.unsplash.com/featured/?refrigerator'},
+  {name:'Air Fryer 5L',price:454,img:'https://images.unsplash.com/featured/?air-fryer'},
+  {name:'TV 50 4K',price:2399,img:'https://images.unsplash.com/featured/?television'}
+]
+
+let cart = []
+
+// PIX
+const PIX_KEY = '4197313891'
+
+function renderProducts(){
+  const list = document.getElementById('productList')
+  list.innerHTML = ''
+
+  products.forEach((p,i)=>{
+    list.innerHTML += `
+      <div class="product">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p class="price">R$ ${p.price}</p>
+        <button class="btn" onclick="addCart(${i})">Adicionar</button>
+      </div>`
+  })
+}
+
+function addProduct(){
+  const name = document.getElementById('name').value
+  const price = document.getElementById('price').value
+  const img = document.getElementById('img').value
+
+  if(!name || !price || !img){
+    alert('Preencha tudo!')
+    return
+  }
+
+  products.push({name,price,img})
+  localStorage.setItem('products',JSON.stringify(products))
+
+  renderProducts()
+  alert('Produto cadastrado!')
+}
+
+// Carrinho
+function addCart(i){
+  cart.push(products[i])
+  updateCart()
+}
+
+function updateCart(){
+  const div = document.getElementById('cartItems')
+  const total = document.getElementById('total')
+  const count = document.getElementById('cartCount')
+
+  div.innerHTML=''
+  let sum=0
+
+  cart.forEach((c)=>{
+    div.innerHTML += `
+      <div class="cart-item">
+        <span>${c.name}</span>
+        <span>R$ ${c.price}</span>
+      </div>`
+    sum+=Number(c.price)
+  })
+
+  total.innerText = sum.toFixed(2)
+  count.innerText = cart.length
+}
+
+function toggleCart(){
+  const c = document.getElementById('cart')
+  c.style.display = c.style.display==='block'?'none':'block'
+}
+
+// Pagamentos
+function payPix(){
+  alert('Chave Pix MegaEletro: ' + PIX_KEY)
+}
+
+function payCard(){
+  alert('Pagamento por cartão: integrar Mercado Pago / PagSeguro')
+}
+
+function payWhats(){
+  let msg = 'Pedido MegaEletro:%0A'
+  let total=0
+
+  cart.forEach(p=>{
+    msg+=`- ${p.name} R$ ${p.price}%0A`
+    total+=Number(p.price)
+  })
+
+  msg+=`Total: R$ ${total}`
+
+  window.open(`https://wa.me/554197313891?text=${msg}`)
+}
+
+renderProducts()
+</script>
+
 </body>
 </html>
